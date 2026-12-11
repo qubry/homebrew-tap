@@ -1,7 +1,6 @@
 class Qmemory < Formula
   desc "Memória para IA, agentes e times: Markdown versionado, busca e MCP"
   homepage "https://qubry.dev"
-  version "0.2.0"
   license "MIT"
 
   head do

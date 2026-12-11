@@ -17,7 +17,7 @@ O qmemory instala o binário pronto das Releases (sem compilar). `brew install -
 
 1. Suba a versão no `Cargo.toml` do `qubry/qmemory`, crie a tag `vX.Y.Z` e dê push. O workflow
    *Release* publica os binários (macOS arm64/x86_64, Linux x86_64/arm64) e o `SHA256SUMS`.
-2. Em `Formula/qmemory.rb`, troque `version`, as quatro `url` e os `sha256` pelos do `SHA256SUMS`:
+2. Em `Formula/qmemory.rb`, troque as quatro `url` e os `sha256` pelos do `SHA256SUMS`:
    ```sh
    gh release download vX.Y.Z -R qubry/qmemory -p SHA256SUMS -O -
    ```
