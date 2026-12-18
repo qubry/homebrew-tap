@@ -11,23 +11,23 @@ class Qmemory < Formula
   # Binários prontos das Releases (checksums em SHA256SUMS de cada versão).
   on_macos do
     on_arm do
-      url "https://github.com/qubry/qmemory/releases/download/v0.2.0/qmemory-v0.2.0-aarch64-apple-darwin.tar.gz"
-      sha256 "0e13f8c6fe2127a15bc1e3dd5781e02faef1e1e95ab1b5c94dd02f59e41513c8"
+      url "https://github.com/qubry/qmemory/releases/download/v0.3.0/qmemory-v0.3.0-aarch64-apple-darwin.tar.gz"
+      sha256 "f700e3336cfe5c52a6cb5e627f3534ab4f88e4b5c03c60bb592d327b359f11f6"
     end
     on_intel do
-      url "https://github.com/qubry/qmemory/releases/download/v0.2.0/qmemory-v0.2.0-x86_64-apple-darwin.tar.gz"
-      sha256 "eaf243de8fcb7047a14af383351a73f5aa2272bc9b99818f69053e735398ba22"
+      url "https://github.com/qubry/qmemory/releases/download/v0.3.0/qmemory-v0.3.0-x86_64-apple-darwin.tar.gz"
+      sha256 "7545481f186df0d50e1e19d4d1cae9e722a56097f2d3232343a7644ec64d921d"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/qubry/qmemory/releases/download/v0.2.0/qmemory-v0.2.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "af7eda2c7031a127c31338cefb89f9525a60351e25a20a6cb25729637d296660"
+      url "https://github.com/qubry/qmemory/releases/download/v0.3.0/qmemory-v0.3.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "9bfd6beccdae2dcf1a45b23bfa1923cfe7f07922e699bd3328440bf1c6264855"
     end
     on_intel do
-      url "https://github.com/qubry/qmemory/releases/download/v0.2.0/qmemory-v0.2.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "9e957cba26cfa106097747229ff9efae0b24bba9130c97701722fab0ba5a6f8e"
+      url "https://github.com/qubry/qmemory/releases/download/v0.3.0/qmemory-v0.3.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "52ff204011472fa6dc3c8a803687336d8bee0e7ac16592c9b26a653224b6f090"
     end
   end
 
