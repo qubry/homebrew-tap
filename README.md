@@ -4,6 +4,7 @@ Fórmulas e casks do Homebrew da [Qubry](https://qubry.dev).
 
 ```sh
 brew install qubry/tap/qmemory
+brew trust --cask qubry/tap/qterminal   # uma vez: o Homebrew pede para casks de taps de fora
 brew install --cask qubry/tap/qterminal
 ```
 
