@@ -1,14 +1,19 @@
 # Qubry Homebrew Tap
 
-Fórmulas do Homebrew para os projetos de código aberto da [Qubry](https://qubry.dev).
+Fórmulas e casks do Homebrew da [Qubry](https://qubry.dev).
 
 ```sh
 brew install qubry/tap/qmemory
+brew install --cask qubry/tap/qterminal
 ```
 
 | Fórmula | O que é |
 |---|---|
 | [`qmemory`](Formula/qmemory.rb) | Memória para IA, agentes e times ([qubry/qmemory](https://github.com/qubry/qmemory)) |
+
+| Cask | O que é |
+|---|---|
+| [`qterminal`](Casks/qterminal.rb) | Terminal nativo para macOS com blocos, IA, SSH e arquivos remotos ([downloads](https://github.com/qubry/qterminal-releases/releases)) |
 
 O qmemory instala o binário pronto das Releases (sem compilar). `brew install --HEAD` compila do
 `main` com o Rust.
@@ -22,3 +27,10 @@ O qmemory instala o binário pronto das Releases (sem compilar). `brew install -
    gh release download vX.Y.Z -R qubry/qmemory -p SHA256SUMS -O -
    ```
 3. Teste: `brew update && brew upgrade qubry/tap/qmemory && brew test qmemory && brew audit --strict qmemory`.
+
+## Nova versão do QTerminal
+
+1. No repositório do QTerminal, gere o `.dmg` assinado e notarizado: `scripts/make-dmg.sh` (mostra o SHA-256).
+2. Publique em `qubry/qterminal-releases` com a tag `vX.Y.Z` (o `.dmg` e o `SHA256SUMS`).
+3. Em `Casks/qterminal.rb`, troque `version` e `sha256` (o mesmo arquivo fica em `packaging/homebrew/` no repositório do QTerminal).
+4. Teste: `brew update && brew audit --cask --online qubry/tap/qterminal && brew upgrade --cask qterminal`.
