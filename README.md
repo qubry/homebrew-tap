@@ -4,8 +4,7 @@ Fórmulas e casks do Homebrew da [Qubry](https://qubry.dev).
 
 ```sh
 brew install qubry/tap/qmemory
-brew trust --cask qubry/tap/qterminal   # uma vez: o Homebrew pede para casks de taps de fora
-brew install --cask qubry/tap/qterminal
+brew trust --cask qubry/tap/qstudio   # uma vez: o Homebrew pede para casks de taps de fora
 brew install --cask qubry/tap/qstudio
 ```
 
@@ -16,7 +15,6 @@ brew install --cask qubry/tap/qstudio
 | Cask | O que é |
 |---|---|
 | [`qstudio`](Casks/qstudio.rb) | Editor feito para agentes, com Claude Code e Codex ([downloads](https://github.com/qubry/qubry-releases/releases)) |
-| [`qterminal`](Casks/qterminal.rb) | Terminal nativo para macOS com blocos, IA, SSH e arquivos remotos ([downloads](https://github.com/qubry/qterminal-releases/releases)) |
 
 O qmemory instala o binário pronto das Releases (sem compilar). `brew install --HEAD` compila do
 `main` com o Rust.
@@ -37,10 +35,3 @@ O qmemory instala o binário pronto das Releases (sem compilar). `brew install -
 2. Publique em `qubry/qubry-releases` com a tag `vX.Y.Z` (o `.dmg` e o `SHA256SUMS`).
 3. Em `Casks/qstudio.rb`, troque `version` e `sha256`.
 4. Teste: `brew update && brew audit --cask --online qubry/tap/qstudio && brew upgrade --cask qstudio`.
-
-## Nova versão do QTerminal
-
-1. No repositório do QTerminal, gere o `.dmg` assinado e notarizado: `scripts/make-dmg.sh` (mostra o SHA-256).
-2. Publique em `qubry/qterminal-releases` com a tag `vX.Y.Z` (o `.dmg` e o `SHA256SUMS`).
-3. Em `Casks/qterminal.rb`, troque `version` e `sha256` (o mesmo arquivo fica em `packaging/homebrew/` no repositório do QTerminal).
-4. Teste: `brew update && brew audit --cask --online qubry/tap/qterminal && brew upgrade --cask qterminal`.
