@@ -6,6 +6,7 @@ Fórmulas e casks do Homebrew da [Qubry](https://qubry.dev).
 brew install qubry/tap/qmemory
 brew trust --cask qubry/tap/qterminal   # uma vez: o Homebrew pede para casks de taps de fora
 brew install --cask qubry/tap/qterminal
+brew install --cask qubry/tap/qstudio
 ```
 
 | Fórmula | O que é |
@@ -14,6 +15,7 @@ brew install --cask qubry/tap/qterminal
 
 | Cask | O que é |
 |---|---|
+| [`qstudio`](Casks/qstudio.rb) | Editor feito para agentes, com Claude Code e Codex ([downloads](https://github.com/qubry/qubry-releases/releases)) |
 | [`qterminal`](Casks/qterminal.rb) | Terminal nativo para macOS com blocos, IA, SSH e arquivos remotos ([downloads](https://github.com/qubry/qterminal-releases/releases)) |
 
 O qmemory instala o binário pronto das Releases (sem compilar). `brew install --HEAD` compila do
@@ -28,6 +30,13 @@ O qmemory instala o binário pronto das Releases (sem compilar). `brew install -
    gh release download vX.Y.Z -R qubry/qmemory -p SHA256SUMS -O -
    ```
 3. Teste: `brew update && brew upgrade qubry/tap/qmemory && brew test qmemory && brew audit --strict qmemory`.
+
+## Nova versão do QStudio
+
+1. No repositório do QStudio, gere o `.dmg` assinado e notarizado: `pnpm run gulp vscode-darwin-arm64-min` e depois `product/scripts/make-dmg.sh` (mostra o SHA-256).
+2. Publique em `qubry/qubry-releases` com a tag `vX.Y.Z` (o `.dmg` e o `SHA256SUMS`).
+3. Em `Casks/qstudio.rb`, troque `version` e `sha256`.
+4. Teste: `brew update && brew audit --cask --online qubry/tap/qstudio && brew upgrade --cask qstudio`.
 
 ## Nova versão do QTerminal
 
