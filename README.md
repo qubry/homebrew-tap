@@ -14,7 +14,7 @@ brew install --cask qubry/tap/qstudio
 
 | Cask | O que é |
 |---|---|
-| [`qstudio`](Casks/qstudio.rb) | Editor feito para agentes, com Claude Code e Codex ([downloads](https://github.com/qubry/qubry-releases/releases)) |
+| [`qstudio`](Casks/qstudio.rb) | Editor feito para agentes, com Claude Code e Codex ([download](https://qubry.dev/qstudio/)) |
 
 O qmemory instala o binário pronto das Releases (sem compilar). `brew install --HEAD` compila do
 `main` com o Rust.
@@ -32,6 +32,6 @@ O qmemory instala o binário pronto das Releases (sem compilar). `brew install -
 ## Nova versão do QStudio
 
 1. No repositório do QStudio, gere o `.dmg` assinado e notarizado: `pnpm run gulp vscode-darwin-arm64-min` e depois `product/scripts/make-dmg.sh` (mostra o SHA-256).
-2. Publique em `qubry/qubry-releases` com a tag `vX.Y.Z` (o `.dmg` e o `SHA256SUMS`).
+2. Copie o `.dmg` para `qstudio/` do site (`~/Devs/www/qubry`), atualize `qstudio/versao.json` e suba os dois por SFTP (o repositório `qubry/qubry-releases` é privado desde 12/2026).
 3. Em `Casks/qstudio.rb`, troque `version` e `sha256`.
 4. Teste: `brew update && brew audit --cask --online qubry/tap/qstudio && brew upgrade --cask qstudio`.

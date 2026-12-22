@@ -1,16 +1,17 @@
 cask "qstudio" do
-  version "0.1.0"
-  sha256 "4a49f9d1f924c74bf3a9056d6af27cdda2eef6af3e6eab5d138b1f1ee427b5c0"
+  version "0.1.1"
+  sha256 "158c7a98176e8f33837a2d6e30b4a0c9a2fa1c209034f9517a5372c42f17e3d6"
 
-  url "https://github.com/qubry/qubry-releases/releases/download/v#{version}/QStudio-#{version}.dmg",
-      verified: "github.com/qubry/qubry-releases/"
+  url "https://qubry.dev/qstudio/QStudio-#{version}.dmg"
   name "QStudio"
   desc "Editor built for coding agents like Claude Code and Codex"
   homepage "https://qubry.dev/qstudio/"
 
   livecheck do
-    url :url
-    strategy :github_latest
+    url "https://qubry.dev/qstudio/versao.json"
+    strategy :json do |json|
+      json["version"]
+    end
   end
 
   depends_on arch: :arm64
